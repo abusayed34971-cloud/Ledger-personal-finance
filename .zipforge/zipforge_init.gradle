@@ -161,8 +161,8 @@ def applyZipForgeAndroidConfig = { androidExt ->
         try { androidExt.compileOptions.targetCompatibility = desiredVer } catch (ignored) {}
     } catch (ignored) {}
     try { androidExt.defaultConfig.applicationId = 'com.zipforge.ledgerpersonalfina' } catch (ignored) {}
-    try { androidExt.defaultConfig.versionCode = 1 } catch (ignored) {}
-    try { androidExt.defaultConfig.versionName = '1.0.0' } catch (ignored) {}
+    try { androidExt.defaultConfig.versionCode = 2 } catch (ignored) {}
+    try { androidExt.defaultConfig.versionName = '1.0.1' } catch (ignored) {}
     try { androidExt.lint.abortOnError = false; androidExt.lint.checkReleaseBuilds = false } catch (ignored) {}
     try { androidExt.lintOptions.abortOnError = false; androidExt.lintOptions.checkReleaseBuilds = false } catch (ignored) {}
     def ksPath = System.getenv('ZIPFORGE_KEYSTORE_PATH')
