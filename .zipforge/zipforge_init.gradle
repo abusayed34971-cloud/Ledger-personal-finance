@@ -137,7 +137,7 @@ def applyZipForgeAndroidConfig = { androidExt ->
                         (m.matches() && new File(f, 'android.jar').isFile()) ? (m[0][1] as int) : null
                     }?.findAll { it != null }
                     if (nums && !nums.isEmpty()) {
-                        chosen = nums.contains(35) ? 35 : (nums.contains(34) ? 34 : nums.max())
+                        chosen = nums.contains(36) ? 36 : (nums.contains(35) ? 35 : (nums.contains(34) ? 34 : nums.max()))
                     }
                 }
             }
@@ -145,6 +145,32 @@ def applyZipForgeAndroidConfig = { androidExt ->
                 try { androidExt.compileSdkVersion(chosen) } catch (ignored2) {}
             }
         }
+    } catch (ignored) {}
+    try {
+        def playTarget = 36
+        def curCompile2 = null
+        try { curCompile2 = androidExt.compileSdk } catch (ignored) {}
+        if (curCompile2 != null && (curCompile2 as int) >= 34 && (curCompile2 as int) < playTarget) {
+            def sdkHome3 = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+            def has36 = false
+            if (sdkHome3) {
+                has36 = new File(sdkHome3, 'platforms/android-36/android.jar').isFile()
+            }
+            if (has36) {
+                try { androidExt.compileSdk = playTarget } catch (ignored) {
+                    try { androidExt.compileSdkVersion(playTarget) } catch (ignored2) {}
+                }
+            }
+        }
+        try {
+            def curTargetSdk = null
+            try { curTargetSdk = androidExt.defaultConfig.targetSdk } catch (ignored) {}
+            if (curTargetSdk == null || (curTargetSdk as int) < playTarget) {
+                try { androidExt.defaultConfig.targetSdk = playTarget } catch (ignored) {
+                    try { androidExt.defaultConfig.targetSdkVersion(playTarget) } catch (ignored2) {}
+                }
+            }
+        } catch (ignored) {}
     } catch (ignored) {}
     try {
         def jvmMajor = 17
