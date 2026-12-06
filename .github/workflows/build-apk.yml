@@ -66,7 +66,7 @@ jobs:
           fi
           if [ ! -d "android" ]; then npx cap add android; fi
           npx cap sync android
-          python3 .zipforge/apply_android_branding.py --app-name "Ledger – Personal Finance" --version-name "1.0.1" --version-code "2" --icon-path ".zipforge/app_icon.png" --fg-path ".zipforge/app_icon_fg.png" --bg-path ".zipforge/app_icon_bg.png"
+          python3 .zipforge/apply_android_branding.py --app-name "Ledger – Personal Finance" --version-name "1.0.2" --version-code "2" --icon-path ".zipforge/app_icon.png" --fg-path ".zipforge/app_icon_fg.png" --bg-path ".zipforge/app_icon_bg.png"
           mkdir -p ~/.gradle/init.d
           cp .zipforge/zipforge_init.gradle ~/.gradle/init.d/zipforge-customize.gradle
           printf "org.gradle.caching=true\norg.gradle.parallel=true\nandroid.useAndroidX=true\nandroid.enableJetifier=true\nandroid.suppressUnsupportedCompileSdk=34,35,36\norg.gradle.jvmargs=-Xmx3g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8\n" >> ~/.gradle/gradle.properties
